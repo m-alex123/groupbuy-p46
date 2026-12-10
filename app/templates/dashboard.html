@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — GroupBuy P46{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Bun venit, {{ user.full_name }}</h1>
+  <p>Email: <strong>{{ user.email }}</strong> | Rol: <strong>{{ user.role }}</strong></p>
+  <h2>Campanii active</h2>
+  {% if campaigns %}
+    <ul class="campaign-list">
+      {% for campaign in campaigns %}
+        <li>
+          <strong>{{ campaign.title }}</strong> — Status: <code>{{ campaign.status }}</code>
+          — Prag minim: <strong>{{ campaign.min_threshold_bani | format_bani }}</strong>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">Nu există campanii active momentan.</p>
+  {% endif %}
+</section>
+{% endblock %}

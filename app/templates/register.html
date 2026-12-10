@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Înregistrare — GroupBuy P46{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <h1>Înregistrare Participant</h1>
+  {% if error %}
+    <div class="alert-error">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/register">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <label for="full_name">Nume complet</label>
+    <input id="full_name" name="full_name" type="text" required minlength="2" maxlength="150" />
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required autocomplete="email" />
+    <label for="password">Parolă (minim 8 caractere)</label>
+    <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" />
+    <button type="submit" class="btn">Creează cont</button>
+  </form>
+</section>
+{% endblock %}

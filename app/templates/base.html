@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}GroupBuy P46{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">GroupBuy P46</a>
+      <nav class="nav-links">
+        <a href="/health">Health</a>
+        {% if user %}
+          <a href="/dashboard">Dashboard</a>
+          <span class="role-badge">{{ user.role }}</span>
+          <form method="post" action="/logout" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <button type="submit" class="btn-link">Logout</button>
+          </form>
+        {% else %}
+          <a href="/login">Autentificare</a>
+          <a href="/register">Înregistrare</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

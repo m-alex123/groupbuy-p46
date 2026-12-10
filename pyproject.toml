@@ -1,0 +1,9 @@
+[project]
+name = "groupbuy-p46"
+version = "0.1.0"
+description = "Project P46 — Comenzi colective (group buy) cu praguri si preturi pe volum"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
